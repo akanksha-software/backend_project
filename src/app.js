@@ -1,6 +1,7 @@
 import express from "express"
 import cors from "cors";
 
+
 const app = express();
 
 app.use(express.json());
@@ -15,6 +16,10 @@ app.use(cors({
     allowedHeaders:["Content-type","Authorization"],
 }))
 
+//importing routes
+import healhCheckRouter from "./routes/healthCheck.route.js"
+
+app.use("/api/v1/healthcheck", healhCheckRouter);
 
 
 
