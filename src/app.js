@@ -18,8 +18,11 @@ app.use(cors({
 
 //importing routes
 import healhCheckRouter from "./routes/healthCheck.route.js"
+import authRouter from "./routes/auth.route.js"
 
 app.use("/api/v1/healthcheck", healhCheckRouter);
+app.use("/api/v1/auth/", authRouter)
+
 
 
 

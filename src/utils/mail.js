@@ -14,11 +14,11 @@ const sendEmail = async (options) => {
     const emailHTML = mailGenerator.generate(options.mailgenContent)
 
     const transporter = nodemailer.createTransport({
-        host: process.env.MAILTRAP_HOST,
-        port: process.env.MAILTRAP_PORT,
+        host: process.env.MAILTRAP_SMTP_HOST,
+        port: process.env.MAILTRAP_SMTP_PORT,
         auth: {
-            user: process.env.MAILTRAP_USER,
-            pass:process.env.MAILTRAP_PASS
+            user: process.env.MAILTRAP_SMTP_USER,
+            pass:process.env.MAILTRAP_SMTP_PASS
         }
     })
 
