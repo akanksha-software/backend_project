@@ -31,8 +31,22 @@ const userRegisterValidator = () => {
 
         
     ]
- }
+}
+ 
+const userLoginValidator = () => {
+    return [
+        body("email")
+            .optional()
+            .isEmail()
+            .withMessage("email is invalid"),
+        
+        body("password")
+            .notEmpty()
+            .withMessage("password is required")
+        
+    ]
+}
 
 export {
-    userRegisterValidator
+    userRegisterValidator , userLoginValidator
 }

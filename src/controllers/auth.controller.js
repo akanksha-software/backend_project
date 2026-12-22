@@ -84,7 +84,7 @@ const login = asyncHandler(async (req, res) => {
     throw new ApiError(400, "User does not exist")
   }
 
-  const isPasswordValid = await user.isPassWordCorrect(password);
+  const isPasswordValid = await user.isPasswordCorrect(password);
 
   if (!isPasswordValid)
   {
@@ -105,8 +105,8 @@ const login = asyncHandler(async (req, res) => {
 
   return res
     .status(200)
-    .cookies("accessToken", accessToken, options)
-    .cookies("refreshToken", refreshToken, options)
+    .cookie("accessToken", accessToken, options)
+    .cookie("refreshToken", refreshToken, options)
     .json(
       new ApiResponse(200, {
         user: loggedInUser,
